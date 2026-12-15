@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne Variable", system-ui, sans-serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --color-ink: #0A0A0C;
+  --color-ink-2: #131317;
+  --color-ink-3: #1C1C22;
+  --color-bone: #F4EFE9;
+  --color-mute: #8E8A93;
+  --color-amber: #FFB53D;
+  --color-amber-2: #FF8A3D;
+  --color-lilac: #B9A6FF;
+  --color-mint: #7CF2C2;
+  --ease-out-expo: cubic-bezier(.16,1,.3,1);
+}
+
+html { background: var(--color-ink); color-scheme: dark; overflow-x: clip; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { @apply bg-ink text-bone font-sans antialiased; overflow-x: clip; }
+::selection { background: var(--color-amber); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-amber); outline-offset: 3px; border-radius: 6px; }
+
+/* film grain */
+.grain::after {
+  content: ""; position: fixed; inset: -50%; z-index: 60; pointer-events: none; opacity: .07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1s steps(6) infinite;
+}
+@keyframes grain { 0%{transform:translate(0,0)} 20%{transform:translate(-4%,3%)} 40%{transform:translate(3%,-5%)} 60%{transform:translate(-2%,6%)} 80%{transform:translate(5%,1%)} 100%{transform:translate(0,0)} }
+
+.text-stroke { -webkit-text-stroke: 1.5px rgba(244,239,233,.28); color: transparent; }
+.text-stroke-amber { -webkit-text-stroke: 1.5px var(--color-amber); color: transparent; }
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+.animate-marquee { animation: marquee 30s linear infinite; }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.animate-spin-slow { animation: spin-slow 14s linear infinite; }
+@keyframes ping-soft { 0%{box-shadow:0 0 0 0 rgba(124,242,194,.6)} 100%{box-shadow:0 0 0 12px rgba(124,242,194,0)} }
+.animate-ping-soft { animation: ping-soft 1.8s infinite; }
+
+.glass { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(16px) saturate(140%); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
