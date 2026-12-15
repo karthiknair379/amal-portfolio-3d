@@ -1,10 +1,10 @@
 # Amal Chandran — Portfolio v2
 
-Dark, cinematic portfolio built with **Vite + React + TypeScript**, **Three.js via React Three Fiber/drei**, **Tailwind CSS v4**, **Motion**, **GSAP ScrollTrigger** and **Lenis**.
+Light, editorial portfolio built with **Vite + React + TypeScript**, **Three.js via React Three Fiber/drei**, **Tailwind CSS v4**, **Motion** and **Lenis**. Type: Instrument Serif + Space Grotesk.
 
-- Hero: real-time 3D scene (distorting amber core, chrome shapes, sparkles, studio lighting from Lightformers — no HDR download)
-- Contact: 14k-point animated torus-knot particle field
-- Pinned horizontal work showcase, bento About, hover-reveal services
+- Hero: draggable 3D ring of project cards orbiting the portrait (portrait lives inside the scene, so cards pass in front and behind)
+- Footer: instanced dot field that ripples from the pointer
+- Stacking service cards, scroll-opening project windows, draggable sticker toolbox, testimonial note stack, café-menu pricing, cursor-following journal previews
 - Reduced-motion and no-WebGL fallbacks; 3D pauses when off-screen
 
 ```bash

@@ -1,49 +1,37 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import Lenis from 'lenis'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Nav, Cursor, Loader } from './components/Chrome'
+import { TopBar, StickerCursor } from './components/Shell'
 import Hero from './components/Hero'
-import { About, Blog, Marquee, Pricing, Process, Services, Testimonials, Work } from './components/Sections'
-import Contact from './components/Contact'
-
-gsap.registerPlugin(ScrollTrigger)
+import { Intro, Make, Work, Toolbox, Notes, Prices, Journal, SayHi } from './components/Pages'
+import { scrollVelocity } from './scroll'
 
 export default function App() {
-  const [ready, setReady] = useState(false)
-  const done = useCallback(() => setReady(true), [])
-
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const lenis = new Lenis({ duration: 1.15, smoothWheel: true, anchors: { offset: -20 } })
-    lenis.on('scroll', ScrollTrigger.update)
-    const tick = (t: number) => lenis.raf(t * 1000)
-    gsap.ticker.add(tick)
-    gsap.ticker.lagSmoothing(0)
-    if (!ready) lenis.stop(); else lenis.start()
-    const refresh = () => ScrollTrigger.refresh()
-    addEventListener('load', refresh)
-    return () => { gsap.ticker.remove(tick); lenis.destroy(); removeEventListener('load', refresh) }
-  }, [ready])
+    const lenis = new Lenis({ duration: 1.2, smoothWheel: true, anchors: true })
+    lenis.on('scroll', (l: Lenis) => { scrollVelocity.current += l.velocity })
+    let raf = 0
+    const loop = (t: number) => { lenis.raf(t); raf = requestAnimationFrame(loop) }
+    raf = requestAnimationFrame(loop)
+    return () => { cancelAnimationFrame(raf); lenis.destroy() }
+  }, [])
 
   return (
-    <div className="grain">
-      <a href="#about" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:rounded-full focus:bg-amber focus:px-4 focus:py-2 focus:text-ink">Skip to content</a>
-      <Loader onDone={done} />
-      <Cursor />
-      <Nav />
+    <>
+      <a href="#intro" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:rounded-full focus:bg-tomato focus:px-4 focus:py-2 focus:text-paper">Skip to content</a>
+      <StickerCursor />
+      <TopBar />
       <main>
-        <Hero ready={ready} />
-        <Marquee />
-        <About />
-        <Services />
+        <Hero />
+        <Intro />
+        <Make />
         <Work />
-        <Process />
-        <Testimonials />
-        <Blog />
-        <Pricing />
+        <Toolbox />
+        <Notes />
+        <Prices />
+        <Journal />
       </main>
-      <Contact />
-    </div>
+      <SayHi />
+    </>
   )
 }
